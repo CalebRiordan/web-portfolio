@@ -151,7 +151,7 @@
 }
 
 .mat-mdc-snack-bar-container {
-    --mdc-snackbar-container-color: #198754 !important;
+    --mat-snackbar-container-color: #198754 !important;
 }
 
 .form-processing {

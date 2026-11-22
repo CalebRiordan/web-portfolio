@@ -125,7 +125,7 @@ html {
 /* Angular Material SnackBar START */
 
 .mat-mdc-snack-bar-container {
-    --mdc-snackbar-container-color: rgb(var(--primary-colour)) !important;
+    --mat-snackbar-container-color: rgb(var(--primary-colour)) !important;
     font-size: 1.3rem !important;
 }
 
