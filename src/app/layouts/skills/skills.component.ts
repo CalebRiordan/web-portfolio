@@ -8,7 +8,7 @@ import {
   ViewChild,
   ViewChildren,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
 import { ResizeService } from '@app/services/resize.service';
 import { Subscription } from 'rxjs';
@@ -16,7 +16,7 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [CommonModule, RippleEffectDirective],
+  imports: [RippleEffectDirective],
   templateUrl: './skills.component.html',
   styleUrls: ['./skills.component.css'],
 })

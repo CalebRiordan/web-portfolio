@@ -24,26 +24,27 @@
                 'is-invalid': fc['username'].touched && fc['username'].invalid
               }"
               (input)="clearLoginError()"
-            />
-            <p
-              class="input-invalid"
-              id="username-error"
-              *ngIf="fc['username'].errors?.['required'] && fc['username'].touched"
-            >
-              Your username is required
-            </p>
-          </div>
+              />
+              @if (fc['username'].errors?.['required'] && fc['username'].touched) {
+                <p
+                  class="input-invalid"
+                  id="username-error"
+                  >
+                  Your username is required
+                </p>
+              }
+            </div>
 
-          <div class="field-group">
-            <label class="field-tag" for="login-password">Password</label>
-            <input
-              id="login-password"
-              type="password"
-              class="field"
-              formControlName="password"
-              autocomplete="current-password"
-              aria-required="true"
-              [attr.aria-invalid]="fc['password'].touched && fc['password'].invalid"
+            <div class="field-group">
+              <label class="field-tag" for="login-password">Password</label>
+              <input
+                id="login-password"
+                type="password"
+                class="field"
+                formControlName="password"
+                autocomplete="current-password"
+                aria-required="true"
+                [attr.aria-invalid]="fc['password'].touched && fc['password'].invalid"
               [attr.aria-describedby]="
                 fc['password'].touched && fc['password'].invalid
                   ? 'password-error'
@@ -52,41 +53,43 @@
               [ngClass]="{
                 'is-invalid': fc['password'].touched && fc['password'].invalid
               }"
-              (input)="clearLoginError()"
-            />
-            <p
-              class="input-invalid"
-              id="password-error"
-              *ngIf="fc['password'].errors?.['required'] && fc['password'].touched"
-            >
-              Your password is required
-            </p>
-          </div>
+                (input)="clearLoginError()"
+                />
+                @if (fc['password'].errors?.['required'] && fc['password'].touched) {
+                  <p
+                    class="input-invalid"
+                    id="password-error"
+                    >
+                    Your password is required
+                  </p>
+                }
+              </div>
 
-          <div class="submit-group">
-            <p
-              class="form-error"
-              [class.credentials-error]="loginFailed"
-              role="alert"
-              aria-live="polite"
-              *ngIf="loginFailed || loginError"
-            >
-              {{
-                loginFailed
-                  ? 'Incorrect username or password'
-                  : loginError
-              }}
-            </p>
-            <button
-              class="button"
-              [disabled]="loginForm.invalid || formProcessing || sessionChecking"
-              apprippleeffect
-            >
-              {{ formProcessing ? 'Signing in…' : 'Submit' }}
-            </button>
+              <div class="submit-group">
+                @if (loginFailed || loginError) {
+                  <p
+                    class="form-error"
+                    [class.credentials-error]="loginFailed"
+                    role="alert"
+                    aria-live="polite"
+                    >
+                    {{
+                    loginFailed
+                    ? 'Incorrect username or password'
+                    : loginError
+                    }}
+                  </p>
+                }
+                <button
+                  class="button"
+                  [disabled]="loginForm.invalid || formProcessing || sessionChecking"
+                  apprippleeffect
+                  >
+                  {{ formProcessing ? 'Signing in…' : 'Submit' }}
+                </button>
+              </div>
+            </form>
           </div>
-        </form>
+        </div>
       </div>
     </div>
-  </div>
-</div>

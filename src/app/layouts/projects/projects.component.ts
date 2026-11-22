@@ -8,7 +8,7 @@ import {
   ViewChild,
   ViewChildren,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Project, emptyProject } from '@app/models/project';
 import { ProjectsService } from '@app/services/projects.service';
 import { ScrollService } from '@app/services/scroll-service.service';
@@ -18,7 +18,7 @@ import { EMPTY, mergeMap, timer } from 'rxjs';
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [FeaturedProjectComponent, CommonModule],
+  imports: [FeaturedProjectComponent],
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.css'],
 })

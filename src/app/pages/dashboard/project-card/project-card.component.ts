@@ -7,7 +7,7 @@ import {
   Renderer2,
   ViewChild,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { Project } from '@app/models/project';
 import { DataService } from '@app/services/data.service';
@@ -20,7 +20,7 @@ import { SnackbarService } from '@app/services/snackbar.service';
 @Component({
   selector: 'app-project-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './project-card.component.html',
   styleUrls: ['./project-card.component.css'],
 })

@@ -1,12 +1,16 @@
 <div #projectDisplay class="project-display">
-  <div class="project-item-container" *ngIf="projOdd || isMobileScreen">
-    <div class="thumbnail">
-      <div class="coming-soon" *ngIf="thumbnailUrl == ''">Coming Soon</div>
-      <div class="before-1" [class.in-view]="inView"></div>
-      <div class="before-2" [class.in-view]="inView"></div>
+  @if (projOdd || isMobileScreen) {
+    <div class="project-item-container">
+      <div class="thumbnail">
+        @if (thumbnailUrl == '') {
+          <div class="coming-soon">Coming Soon</div>
+        }
+        <div class="before-1" [class.in-view]="inView"></div>
+        <div class="before-2" [class.in-view]="inView"></div>
+      </div>
+      <div #thumbnail class="thumbnail-background"></div>
     </div>
-    <div #thumbnail class="thumbnail-background"></div>
-  </div>
+  }
 
   <div
     class="project-item-container project-info-container"
@@ -16,15 +20,17 @@
       'inactive-left': !projOdd,
       'condense': projectData.dateCompleted == ''
     }"
-  >
+    >
     <div class="description">
       <h1>{{ projectData.name }}</h1>
       <div class="content">
         {{ projectData.description }}
       </div>
-      <p *ngIf="projectData.dateCompleted != ''">
-        Completed - {{completionDate}}
-      </p>
+      @if (projectData.dateCompleted != '') {
+        <p>
+          Completed - {{completionDate}}
+        </p>
+      }
       <div class="button-container">
         <button
           appRippleEffect
@@ -32,7 +38,7 @@
           [attr.title]="projectData.demoLink == '' ? 'GitHub repository unavailable' : null"
           [disabled]="projectData.githubLink == ''"
           (click)="onOpenRepo()"
-        >
+          >
           GitHub
         </button>
         <button
@@ -41,19 +47,23 @@
           [attr.title]="projectData.demoLink == '' ? 'Demo unavailable' : null"
           [disabled]="projectData.demoLink == ''"
           (click)="onOpenDemo()"
-        >
+          >
           Demo
         </button>
       </div>
     </div>
   </div>
 
-  <div class="project-item-container" *ngIf="!projOdd && !isMobileScreen">
-    <div class="thumbnail">
-      <div class="coming-soon" *ngIf="thumbnailUrl == ''">Coming Soon</div>
-      <div class="before-1" [class.in-view]="inView"></div>
-      <div class="before-2" [class.in-view]="inView"></div>
+  @if (!projOdd && !isMobileScreen) {
+    <div class="project-item-container">
+      <div class="thumbnail">
+        @if (thumbnailUrl == '') {
+          <div class="coming-soon">Coming Soon</div>
+        }
+        <div class="before-1" [class.in-view]="inView"></div>
+        <div class="before-2" [class.in-view]="inView"></div>
+      </div>
+      <div #thumbnail class="thumbnail-background"></div>
     </div>
-    <div #thumbnail class="thumbnail-background"></div>
-  </div>
+  }
 </div>

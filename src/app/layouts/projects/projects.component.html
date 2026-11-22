@@ -4,7 +4,9 @@
   </div>
 
   <div #projectsContainer class="projects-container">
-    <div #lineFiller class="line-filler" *ngIf="showFillerLine"></div>
+    @if (showFillerLine) {
+      <div #lineFiller class="line-filler"></div>
+    }
 
     <!-- Project 1 -->
     <div #project class="project">

@@ -6,7 +6,7 @@
       <div
         class="grid-layout"
         [ngClass]="{ 'form-processing': formProcessing }"
-      >
+        >
         <div class="col-1">
           <div class="flex" [ngClass]="{ 'form-processing': formProcessing }">
             <label for="imageArea">
@@ -16,7 +16,7 @@
                 [ngClass]="{
                   'is-invalid': fc['thumbnail'].touched && project.thumbnailUrl
                 }"
-              />
+                />
               <input
                 id="imageArea"
                 type="file"
@@ -24,10 +24,12 @@
                 accept="image/*"
                 formControlName="thumbnail"
                 (change)="onImageSelected($event)"
-              />
-              <div class="add-thumbnail" *ngIf="imgSrc.length == 0">
-                Add Project Thumbnail
-              </div>
+                />
+              @if (imgSrc.length == 0) {
+                <div class="add-thumbnail">
+                  Add Project Thumbnail
+                </div>
+              }
             </label>
           </div>
           <div class="control-group">
@@ -43,7 +45,7 @@
                 'is-invalid':
                   fc['githubLink'].touched && fc['githubLink'].invalid
               }"
-            />
+              />
           </div>
 
           <div class="control-group">
@@ -57,7 +59,7 @@
               [ngClass]="{
                 'is-invalid': fc['demoLink'].touched && fc['demoLink'].invalid
               }"
-            />
+              />
           </div>
         </div>
 
@@ -73,7 +75,7 @@
               [ngClass]="{
                 'is-invalid': fc['name'].touched && fc['name'].invalid
               }"
-            />
+              />
           </div>
 
           <div class="control-group description-group">
@@ -89,12 +91,13 @@
                   fc['description'].touched && fc['description'].invalid
               }"
             ></textarea>
-            <div
-              class="input-invalid-textarea"
-              *ngIf="fc['description'].errors?.['maxlength'] && fc['description'].touched"
-            >
-              The description cannot exceed 185 characters
-            </div>
+            @if (fc['description'].errors?.['maxlength'] && fc['description'].touched) {
+              <div
+                class="input-invalid-textarea"
+                >
+                The description cannot exceed 185 characters
+              </div>
+            }
           </div>
         </div>
       </div>
@@ -103,7 +106,7 @@
         class="button"
         [disabled]="editProjectForm.invalid"
         appRippleEffect
-      >
+        >
         Submit
       </button>
     </form>
