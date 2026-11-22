@@ -7,10 +7,10 @@ import {
   ViewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SkillsComponent } from '../skills/skills.component';
-import { ThemeService } from 'app/services/theme.service';
-import { RippleEffectDirective } from 'app/directives/ripple-effect.directive';
-import { ScrollService } from 'app/services/scroll-service.service';
+import { SkillsComponent } from '@app/layouts/skills/skills.component';
+import { ThemeService } from '@app/services/theme.service';
+import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
+import { ScrollService } from '@app/services/scroll-service.service';
 
 @Component({
   selector: 'app-about-me',

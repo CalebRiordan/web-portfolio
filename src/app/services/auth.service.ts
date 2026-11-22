@@ -1,55 +1,60 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
-import { Subscription, timer } from 'rxjs';
+import { Observable, catchError, map, of, tap, throwError } from 'rxjs';
+import { env } from '../../environment';
+
+export interface LoginCredentials {
+  username: string;
+  password: string;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private authToken: string = 'admin_login_authToken_30'
-  isLoggedIn: boolean = !!localStorage.getItem('authToken'); 
-  private sessionDuration: number = 30 * 60 * 1000;
-  private timerSubscription: Subscription;
-  
+  private readonly authApiUrl = `${env.baseApiUrl.replace(/\/+$/, '')}/api/auth`;
+  private loggedIn = false;
 
-  constructor(private router: Router) {
-    this.timerSubscription = Subscription.EMPTY;
-    this.checkAuthStatus();    
+  constructor(private http: HttpClient) {}
+
+  get isLoggedIn(): boolean {
+    return this.loggedIn;
   }
 
-  login() {
-    if (this.isLoggedIn == false){
-      this.isLoggedIn = true;
-      localStorage.setItem('authToken', this.authToken)
-      this.startSessionTimer();
-    }
+  login(credentials: LoginCredentials): Observable<void> {
+    return this.http
+      .post<void>(
+        `${env.baseApiUrl.replace(/\/+$/, '')}/api/login`,
+        credentials,
+        { withCredentials: true }, // send cookie
+      )
+      .pipe(tap(() => (this.loggedIn = true)));
   }
 
-  private startSessionTimer() {
-    this.clearSession();
-    this.timerSubscription = timer(this.sessionDuration).subscribe(() =>
-      this.logOut()
-    );
+  checkAuthStatus(): Observable<boolean> {
+    return this.http
+      .get<void>(`${this.authApiUrl}/login`, { withCredentials: true })
+      .pipe(
+        map(() => {
+          this.loggedIn = true;
+          return true;
+        }),
+        catchError((error: HttpErrorResponse) => {
+          if (error.status === 401) {
+            this.loggedIn = false;
+            return of(false);
+          }
+
+          return throwError(() => error);
+        }),
+      );
   }
 
-  private clearSession() {
-    if (this.timerSubscription) {
-      this.timerSubscription.unsubscribe();
-      this.timerSubscription = Subscription.EMPTY;
-    }
-  }
-
-  logOut() {
-    this.isLoggedIn = false;
-    localStorage.removeItem('authToken');
-    this.timerSubscription.unsubscribe();
-    this.router.navigate(['admin/login']);
-  }
-
-  checkAuthStatus() {
-    // Check for existing token and handle session timer if found
-    if (this.isLoggedIn) {
-      this.startSessionTimer();
-    }
+  logout(): Observable<void> {
+    return this.http
+      .post<void>(`${this.authApiUrl}/logout`, null, {
+        withCredentials: true,
+      })
+      .pipe(tap(() => (this.loggedIn = false)));
   }
 }

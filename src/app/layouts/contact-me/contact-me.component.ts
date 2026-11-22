@@ -13,10 +13,10 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { CreateMessageModel } from 'app/models/message';
-import { MessagesService } from 'app/services/messages.service';
-import { SnackbarService } from 'app/services/snackbar.service';
-import { RippleEffectDirective } from 'app/directives/ripple-effect.directive';
+import { CreateMessageModel } from '@app/models/message';
+import { MessagesService } from '@app/services/messages.service';
+import { SnackbarService } from '@app/services/snackbar.service';
+import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
 
 @Component({
   selector: 'app-contact-me',

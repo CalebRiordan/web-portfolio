@@ -9,8 +9,8 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RippleEffectDirective } from 'app/directives/ripple-effect.directive';
-import { ResizeService } from 'app/services/resize.service';
+import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
+import { ResizeService } from '@app/services/resize.service';
 import { Subscription } from 'rxjs';
 
 @Component({

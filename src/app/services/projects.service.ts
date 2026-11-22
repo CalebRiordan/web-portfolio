@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
-import { ApiProject, CreateProjectModel, Project } from '../models/project';
+import { ApiProject, CreateProjectModel, Project } from '@app/models/project';
 import {
   Observable,
   catchError,
@@ -19,12 +19,18 @@ export class ProjectsService {
 
   constructor(private http: HttpClient) {}
 
-  baseApiUrl: string = env.baseApiUrl;
+  baseApiUrl: string = env.baseApiUrl.replace(/\/+$/, '');
 
   getProjects(): Observable<ApiProject[]> {
-    return this.http.get<ApiProject[]>(`${this.baseApiUrl}/api/projects`).pipe(
-      catchError((err) => { return throwError(() => err)})
-    );
+    return this.http
+      .get<ApiProject[]>(`${this.baseApiUrl}/api/projects`, {
+        withCredentials: true,
+      })
+      .pipe(
+        catchError((err) => {
+          return throwError(() => err);
+        })
+      );
   }
 
   addProject(project: CreateProjectModel, projNum: number): Observable<Project> {
@@ -40,7 +46,8 @@ export class ProjectsService {
     
     let response = this.http.post<ApiProject>(
       `${this.baseApiUrl}/api/projects/${projNum}`,
-      formData
+      formData,
+      { withCredentials: true }
     ).pipe(map(apiProject => this.convertApiToLocalProject(apiProject)));
     
     return response; //returns ProjectDto of created project
@@ -59,7 +66,8 @@ export class ProjectsService {
 
     let response = this.http.put<Project>(
       `${this.baseApiUrl}/api/Projects/${projNum}`,
-      formData
+      formData,
+      { withCredentials: true }
     );
     return response; //returns ProjectDto of updated project
   }
@@ -68,6 +76,7 @@ export class ProjectsService {
     return this.http
       .delete<any>(`${this.baseApiUrl}/api/projects/${projNum}`, {
         observe: 'response',
+        withCredentials: true,
       })
   }
 

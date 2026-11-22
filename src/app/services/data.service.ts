@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Project } from '../models/project';
+import { Project } from '@app/models/project';
 
 @Injectable({
   providedIn: 'root'

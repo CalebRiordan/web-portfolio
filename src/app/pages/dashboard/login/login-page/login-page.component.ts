@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   FormBuilder,
   FormGroup,
@@ -7,21 +8,23 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { AuthService } from '../../../../services/auth.service.js';
-import { NavbarComponent } from '../../../../layouts/navbar/navbar.component.js';
-import { SnackbarService } from '../../../../services/snackbar.service.js';
+import { AuthService } from '@app/services/auth.service';
+import { NavbarComponent } from '@app/layouts/navbar/navbar.component';
+import { SnackbarService, SnackbarType } from '@app/services/snackbar.service';
 
 @Component({
-    selector: 'app-login-page',
-    imports: [CommonModule, NavbarComponent, ReactiveFormsModule],
-    templateUrl: './login-page.component.html',
-    styleUrls: ['./login-page.component.css'],
-    standalone: true
+  selector: 'app-login-page',
+  imports: [CommonModule, NavbarComponent, ReactiveFormsModule],
+  templateUrl: './login-page.component.html',
+  styleUrls: ['./login-page.component.css'],
+  standalone: true,
 })
 export class LoginPageComponent implements OnInit {
-  formProcessing!: boolean;
+  formProcessing = false;
+  sessionChecking = true;
   loginForm!: FormGroup;
-  loginFailed: boolean = false;
+  loginFailed = false;
+  loginError = '';
 
   constructor(
     private fb: FormBuilder,
@@ -31,14 +34,29 @@ export class LoginPageComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    if (this.auth.isLoggedIn) this.router.navigate(['admin/dashboard']);
     this.setupForm();
+    this.auth.checkAuthStatus().subscribe({
+      next: (isLoggedIn) => {
+        this.sessionChecking = false;
+        if (isLoggedIn) {
+          void this.router.navigate(['/admin/dashboard']);
+        }
+      },
+      error: () => {
+        this.sessionChecking = false;
+        this.sbService.snackbar(
+          'Unable to verify your session. Please try again.',
+          3000,
+          SnackbarType.ERROR
+        );
+      },
+    });
   }
 
   setupForm() {
     this.loginForm = this.fb.group({
-      name: ['', Validators.required],
-      password: ['', [Validators.required]],
+      username: ['', Validators.required],
+      password: ['', Validators.required],
     });
   }
 
@@ -46,27 +64,41 @@ export class LoginPageComponent implements OnInit {
     return this.loginForm.controls;
   }
 
+  clearLoginError(): void {
+    this.loginFailed = false;
+    this.loginError = '';
+  }
+
   onSubmit() {
-    this.formProcessing = true;
-
-    if (
-      this.fc['name'].value === '' &&
-      this.fc['password'].value === ''
-    ) {
-      this.auth.login();
-      this.formProcessing = false;
-      this.loginFailed = false;
-      this.router.navigate(['admin/dashboard']);
-      this.sbService.snackbar("Login successful");
-    } else {
-      //.reset() clears form controls and marks them as untouched
-      this.loginForm.reset();
-      this.loginFailed = true;      
-
-      this.fc['name'].valueChanges.subscribe(() => (this.loginFailed = false));
-      this.fc['password'].valueChanges.subscribe(
-        () => (this.loginFailed = false)
-      );
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
     }
+
+    this.formProcessing = true;
+    this.loginFailed = false;
+    this.loginError = '';
+
+    this.auth
+      .login({
+        username: this.fc['username'].value,
+        password: this.fc['password'].value,
+      })
+      .subscribe({
+        next: () => {
+          this.formProcessing = false;
+          this.sbService.snackbar('Login successful');
+          void this.router.navigate(['/admin/dashboard']);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.formProcessing = false;
+          if (error.status === 401) {
+            this.loginFailed = true;
+            this.fc['password'].reset();
+          } else {
+            this.loginError = 'Unable to log in. Please try again later.';
+          }
+        },
+      });
   }
 }

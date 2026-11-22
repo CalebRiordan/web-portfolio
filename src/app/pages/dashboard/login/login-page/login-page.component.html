@@ -4,51 +4,87 @@
     <div class="login-card">
       <div class="heading">Login</div>
       <div class="inner-card text-white">
-        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-          <div class="field-tag">Name</div>
-          <input
-            type="text"
-            class="field"
-            formControlName="name"
-            [ngClass]="{
-              'is-invalid':
-                (fc['name'].touched && fc['name'].invalid) || loginFailed
-            }"
-          />
-          <div
-            class="input-invalid"
-            *ngIf="fc['name'].errors?.['required'] && fc['name'].touched"
-          >
-            You name is required
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="field-group">
+            <label class="field-tag" for="login-username">Username</label>
+            <input
+              id="login-username"
+              type="text"
+              class="field"
+              formControlName="username"
+              autocomplete="username"
+              aria-required="true"
+              [attr.aria-invalid]="fc['username'].touched && fc['username'].invalid"
+              [attr.aria-describedby]="
+                fc['username'].touched && fc['username'].invalid
+                  ? 'username-error'
+                  : null
+              "
+              [ngClass]="{
+                'is-invalid': fc['username'].touched && fc['username'].invalid
+              }"
+              (input)="clearLoginError()"
+            />
+            <p
+              class="input-invalid"
+              id="username-error"
+              *ngIf="fc['username'].errors?.['required'] && fc['username'].touched"
+            >
+              Your username is required
+            </p>
           </div>
 
-          <br /><br />
+          <div class="field-group">
+            <label class="field-tag" for="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              class="field"
+              formControlName="password"
+              autocomplete="current-password"
+              aria-required="true"
+              [attr.aria-invalid]="fc['password'].touched && fc['password'].invalid"
+              [attr.aria-describedby]="
+                fc['password'].touched && fc['password'].invalid
+                  ? 'password-error'
+                  : null
+              "
+              [ngClass]="{
+                'is-invalid': fc['password'].touched && fc['password'].invalid
+              }"
+              (input)="clearLoginError()"
+            />
+            <p
+              class="input-invalid"
+              id="password-error"
+              *ngIf="fc['password'].errors?.['required'] && fc['password'].touched"
+            >
+              Your password is required
+            </p>
+          </div>
 
-          <div class="field-tag">Password</div>
-          <input
-            type="text"
-            class="field"
-            formControlName="password"
-            [ngClass]="{
-              'is-invalid':
-                (fc['password'].touched && fc['password'].invalid) ||
+          <div class="submit-group">
+            <p
+              class="form-error"
+              [class.credentials-error]="loginFailed"
+              role="alert"
+              aria-live="polite"
+              *ngIf="loginFailed || loginError"
+            >
+              {{
                 loginFailed
-            }"
-          />
-          <div
-            class="input-invalid"
-            *ngif="fc['password'].errors?.['required'] && fc['password'].touched"
-          >
-            your password is required
+                  ? 'Incorrect username or password'
+                  : loginError
+              }}
+            </p>
+            <button
+              class="button"
+              [disabled]="loginForm.invalid || formProcessing || sessionChecking"
+              apprippleeffect
+            >
+              {{ formProcessing ? 'Signing in…' : 'Submit' }}
+            </button>
           </div>
-
-          <div class="input-invalid credentials-invalid" *ngif="loginfailed">
-            incorrect username or password
-          </div>
-
-          <button class="button" [disabled]="loginForm.invalid" apprippleeffect>
-            submit
-          </button>
         </form>
       </div>
     </div>

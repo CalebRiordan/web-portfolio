@@ -2,11 +2,11 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { CreateProjectModel, Project, emptyProject } from 'app/models/project';
-import { DataService } from 'app/services/data.service';
-import { ProjectsService } from 'app/services/projects.service';
-import { SnackbarService } from 'app/services/snackbar.service';
-import { RippleEffectDirective } from 'app/directives/ripple-effect.directive';
+import { CreateProjectModel, Project, emptyProject } from '@app/models/project';
+import { DataService } from '@app/services/data.service';
+import { ProjectsService } from '@app/services/projects.service';
+import { SnackbarService } from '@app/services/snackbar.service';
+import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
 
 @Component({
   selector: 'app-edit-project',

@@ -9,10 +9,10 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Project, emptyProject } from 'app/models/project';
-import { ProjectsService } from 'app/services/projects.service';
-import { ScrollService } from 'app/services/scroll-service.service';
-import { FeaturedProjectComponent } from '../featured-project/featured-project.component';
+import { Project, emptyProject } from '@app/models/project';
+import { ProjectsService } from '@app/services/projects.service';
+import { ScrollService } from '@app/services/scroll-service.service';
+import { FeaturedProjectComponent } from '@app/layouts/featured-project/featured-project.component';
 import { EMPTY, mergeMap, timer } from 'rxjs';
 
 @Component({

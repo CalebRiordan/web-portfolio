@@ -9,13 +9,13 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { Project } from 'app/models/project';
-import { DataService } from 'app/services/data.service';
+import { Project } from '@app/models/project';
+import { DataService } from '@app/services/data.service';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmationDialogComponent } from 'app/layouts/confirmation-dialog/confirmation-dialog.component';
+import { ConfirmationDialogComponent } from '@app/layouts/confirmation-dialog/confirmation-dialog.component';
 import { Observable } from 'rxjs';
-import { ProjectsService } from 'app/services/projects.service';
-import { SnackbarService } from 'app/services/snackbar.service';
+import { ProjectsService } from '@app/services/projects.service';
+import { SnackbarService } from '@app/services/snackbar.service';
 
 @Component({
   selector: 'app-project-card',

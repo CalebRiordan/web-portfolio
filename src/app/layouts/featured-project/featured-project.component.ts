@@ -11,11 +11,11 @@ import {
   ViewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Project, emptyProject } from 'app/models/project';
-import { RippleEffectDirective } from 'app/directives/ripple-effect.directive';
-import { ResizeService } from 'app/services/resize.service';
+import { Project, emptyProject } from '@app/models/project';
+import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
+import { ResizeService } from '@app/services/resize.service';
 import { Subscription, throttleTime } from 'rxjs';
-import { ScrollService } from 'app/services/scroll-service.service';
+import { ScrollService } from '@app/services/scroll-service.service';
 
 @Component({
   selector: 'app-featured-project',

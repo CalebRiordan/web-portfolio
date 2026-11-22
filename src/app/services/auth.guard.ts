@@ -1,21 +1,30 @@
 import { inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthService } from './auth.service';
-import { SnackbarService } from './snackbar.service';
+import { catchError, map, of } from 'rxjs';
+import { AuthService } from '@app/services/auth.service';
+import { SnackbarService, SnackbarType } from '@app/services/snackbar.service';
 
-export const authGuard: CanActivateFn = (route, state) => {
-
+export const authGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const router = inject(Router);
   const sbService = inject(SnackbarService);
 
-  if (authService.isLoggedIn){
-    return true;
-  } else {
-    router.navigate(['admin/login']);
-    sbService.snackbar("Please log in before accessing the dashboard");
+  return authService.checkAuthStatus().pipe(
+    map((isLoggedIn) => {
+      if (isLoggedIn) {
+        return true;
+      }
 
-    return false;
-  }
+      sbService.snackbar('Please log in before accessing the dashboard');
+      return router.createUrlTree(['/admin/login']);
+    }),
+    catchError(() => {
+      sbService.snackbar(
+        'Unable to verify your session. Please try again.',
+        3000,
+        SnackbarType.ERROR
+      );
+      return of(router.createUrlTree(['/admin/login']));
+    })
+  );
 };

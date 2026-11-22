@@ -2,15 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
-import { ConfirmationDialogComponent } from 'app/layouts/confirmation-dialog/confirmation-dialog.component';
-import { Message } from 'app/models/message';
-import { Project, emptyProject } from 'app/models/project';
-import { MessagesService } from 'app/services/messages.service';
-import { ProjectsService } from 'app/services/projects.service';
-import { SnackbarService } from 'app/services/snackbar.service';
-import { ProjectCardComponent } from '../project-card/project-card.component';
-import { NavbarComponent } from 'app/layouts/navbar/navbar.component';
-import { FeaturedProjectComponent } from 'app/layouts/featured-project/featured-project.component';
+import { ConfirmationDialogComponent } from '@app/layouts/confirmation-dialog/confirmation-dialog.component';
+import { Message } from '@app/models/message';
+import { Project, emptyProject } from '@app/models/project';
+import { MessagesService } from '@app/services/messages.service';
+import { ProjectsService } from '@app/services/projects.service';
+import { SnackbarService } from '@app/services/snackbar.service';
+import { ProjectCardComponent } from '@app/pages/dashboard/project-card/project-card.component';
+import { NavbarComponent } from '@app/layouts/navbar/navbar.component';
+import { FeaturedProjectComponent } from '@app/layouts/featured-project/featured-project.component';
 
 @Component({
   selector: 'app-dashboard-main',
