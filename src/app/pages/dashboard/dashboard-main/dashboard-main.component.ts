@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
@@ -17,6 +17,7 @@ import { FeaturedProjectComponent } from '@app/layouts/featured-project/featured
   standalone: true,
   imports: [ProjectCardComponent, NavbarComponent, CommonModule],
   templateUrl: './dashboard-main.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./dashboard-main.component.css'],
 })
 export class DashboardMainComponent implements OnInit {

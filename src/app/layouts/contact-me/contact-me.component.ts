@@ -5,6 +5,7 @@ import {
   HostListener,
   OnInit,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -23,6 +24,7 @@ import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RippleEffectDirective],
   templateUrl: './contact-me.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./contact-me.component.css'],
 })
 export class ContactMeComponent implements OnInit {

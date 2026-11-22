@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   FormBuilder,
@@ -17,6 +17,7 @@ import { SnackbarService, SnackbarType } from '@app/services/snackbar.service';
   imports: [CommonModule, NavbarComponent, ReactiveFormsModule],
   templateUrl: './login-page.component.html',
   styleUrls: ['./login-page.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class LoginPageComponent implements OnInit {

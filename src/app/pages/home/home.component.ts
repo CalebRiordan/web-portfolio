@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { FooterComponent } from '@app/layouts/footer/footer.component';
 import { NavbarComponent } from '@app/layouts/navbar/navbar.component';
@@ -17,6 +17,7 @@ import { ContactMeComponent } from '@app/layouts/contact-me/contact-me.component
     ProjectsComponent
 ],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./home.component.css'],
 })
 export class HomeComponent {}

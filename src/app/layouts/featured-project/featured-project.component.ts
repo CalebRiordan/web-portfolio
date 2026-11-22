@@ -9,6 +9,7 @@ import {
   Renderer2,
   SimpleChanges,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Project, emptyProject } from '@app/models/project';
@@ -22,6 +23,7 @@ import { ScrollService } from '@app/services/scroll-service.service';
   standalone: true,
   imports: [CommonModule, RippleEffectDirective],
   templateUrl: './featured-project.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./featured-project.component.css'],
 })
 export class FeaturedProjectComponent

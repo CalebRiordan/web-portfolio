@@ -7,6 +7,7 @@ import {
   Renderer2,
   ViewChild,
   ViewChildren,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { Project, emptyProject } from '@app/models/project';
@@ -20,6 +21,7 @@ import { EMPTY, mergeMap, timer } from 'rxjs';
   standalone: true,
   imports: [FeaturedProjectComponent],
   templateUrl: './projects.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./projects.component.css'],
 })
 export class ProjectsComponent implements AfterViewInit {

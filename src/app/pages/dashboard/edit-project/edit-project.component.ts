@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -13,6 +13,7 @@ import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
   standalone: true,
   imports: [CommonModule, RouterLink, ReactiveFormsModule, RippleEffectDirective],
   templateUrl: './edit-project.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./edit-project.component.css'],
 })
 export class EditProjectComponent implements OnInit {

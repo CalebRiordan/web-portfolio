@@ -7,6 +7,7 @@ import {
   Renderer2,
   ViewChild,
   ViewChildren,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
@@ -18,6 +19,7 @@ import { Subscription } from 'rxjs';
   standalone: true,
   imports: [RippleEffectDirective],
   templateUrl: './skills.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./skills.component.css'],
 })
 export class SkillsComponent implements AfterViewInit, OnDestroy {

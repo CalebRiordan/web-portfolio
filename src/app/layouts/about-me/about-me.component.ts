@@ -5,6 +5,7 @@ import {
   HostListener,
   OnInit,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SkillsComponent } from '@app/layouts/skills/skills.component';
@@ -17,6 +18,7 @@ import { ScrollService } from '@app/services/scroll-service.service';
   standalone: true,
   imports: [CommonModule, SkillsComponent, RippleEffectDirective],
   templateUrl: './about-me.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./about-me.component.css'],
 })
 export class AboutMeComponent implements OnInit, AfterViewInit {

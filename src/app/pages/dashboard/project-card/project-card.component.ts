@@ -6,6 +6,7 @@ import {
   OnInit,
   Renderer2,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { Router } from '@angular/router';
@@ -22,6 +23,7 @@ import { SnackbarService } from '@app/services/snackbar.service';
   standalone: true,
   imports: [],
   templateUrl: './project-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./project-card.component.css'],
 })
 export class ProjectCardComponent implements OnInit, AfterViewInit {
