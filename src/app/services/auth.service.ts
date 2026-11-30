@@ -12,7 +12,7 @@ export interface LoginCredentials {
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly authApiUrl = `${env.baseApiUrl.replace(/\/+$/, '')}/api/auth`;
+  private readonly authApiUrl = `${env.baseApiUrl.replace(/\/+$/, '')}/api/Auth`;
   private loggedIn = false;
 
   constructor(private http: HttpClient) {}
@@ -24,7 +24,7 @@ export class AuthService {
   login(credentials: LoginCredentials): Observable<void> {
     return this.http
       .post<void>(
-        `${env.baseApiUrl.replace(/\/+$/, '')}/api/login`,
+        `${this.authApiUrl}/login`,
         credentials,
         { withCredentials: true }, // send cookie
       )
@@ -33,7 +33,7 @@ export class AuthService {
 
   checkAuthStatus(): Observable<boolean> {
     return this.http
-      .get<void>(`${this.authApiUrl}/login`, { withCredentials: true })
+      .get<void>(`${this.authApiUrl}/me`, { withCredentials: true })
       .pipe(
         map(() => {
           this.loggedIn = true;

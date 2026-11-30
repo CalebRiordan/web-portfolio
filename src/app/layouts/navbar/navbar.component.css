@@ -34,7 +34,7 @@
     display: inline;
     margin: 0 1.8rem 0 0;
     font-size: 1.3rem;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--default-font);
     font-weight: 200;
 }
 
@@ -159,7 +159,7 @@
     display: block;
     margin: 1rem 1.7rem;
     font-size: 1.3rem;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--default-font);
     font-weight: 200;
 }
 

@@ -2,6 +2,7 @@
     --navbar-height: 90px;
     --hamburger-timing-function: 0.2s ease-in-out;
     --about-me-gradient: rgba(var(--highlight-colour), 0.5) 150px, rgba(var(--highlight-colour), 0.3) 200px, rgba(var(--highlight-colour), 0.1) 400px, rgba(var(--highlight-colour), 0.03) 650px, rgb(var(--primary-colour)) 60%;
+    --default-font: 'Quicksand', 'Roboto', 'Segoe UI', sans-serif;
 }
 
 .shadow-bottom {
@@ -34,8 +35,8 @@ html {
 
 .heading {
     padding: 1rem 0;
-    font-size: 3.5rem;
-    font-weight: 700;
+    font-size: 3rem;
+    font-weight: 600;
     color: rgb(var(--text-colour));
 }
 
@@ -89,7 +90,7 @@ html {
 .snackbar {
     color: rgb(var(--text-colour));
     background-color: rgb(var(--primary-colour));
-    font-family: 'Poppins', 'Segoe UI', 'Verdana', sans-serif; 
+    font-family: var(--default-font);
     font-size: 1.3rem;
 
     button {

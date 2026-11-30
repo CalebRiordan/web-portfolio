@@ -5,7 +5,6 @@ import {
   HostListener,
   OnInit,
   ViewChild,
-  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -24,7 +23,6 @@ import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RippleEffectDirective],
   templateUrl: './contact-me.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./contact-me.component.css'],
 })
 export class ContactMeComponent implements OnInit {
@@ -41,11 +39,7 @@ export class ContactMeComponent implements OnInit {
   @ViewChild('contactMeCard') contactMeCard!: ElementRef;
 
   @HostListener('document:click', ['$event']) onClickOutsideForm(event: Event) {
-    if (!this.contactMeCard.nativeElement.contains(event.target)) {
-      const currentValues = this.contactForm.value;
-      this.contactForm.reset();
-      this.contactForm.patchValue(currentValues);
-    }
+    if (!this.contactMeCard.nativeElement.contains(event.target)) this.resetFocus();
   }
 
   ngOnInit(): void {
@@ -55,6 +49,12 @@ export class ContactMeComponent implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       message: ['', Validators.required],
     });
+  }
+
+  private resetFocus() {
+    const originalValues = this.contactForm.value
+    this.contactForm.reset();
+    this.contactForm.patchValue(originalValues);
   }
 
   onSubmit() {
@@ -72,6 +72,8 @@ export class ContactMeComponent implements OnInit {
     this.messageService.addMessage(contactData).subscribe({
       next: () => {
         this.updateFormState();
+        this.contactForm.controls['message'].setValue('');
+        this.resetFocus();
         this.sbService.snackbar('Message submitted. Thank you!');
       },
       error: () => {
@@ -79,7 +81,7 @@ export class ContactMeComponent implements OnInit {
         this.sbService.snackbar(
           'An error occurred while trying to send the message. Sorry for the inconvenience. Hopefully solved in the next commit!',
           3500,
-          SnackbarService.SnackbarType.ERROR
+          SnackbarService.SnackbarType.ERROR,
         );
       },
     });
@@ -92,7 +94,7 @@ export class ContactMeComponent implements OnInit {
     // 7 second cooldown on sending messages
     setTimeout(() => {
       this.onCooldown = false;
-    }, 7000);
+    }, 2000);
   }
 
   get fc() {

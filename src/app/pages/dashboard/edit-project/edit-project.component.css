@@ -5,7 +5,7 @@
 }
 
 .LS-font{
-    font-family: 'Poppins', 'Segoe UI', 'Verdana', sans-serif; 
+    font-family: var(--default-font);
 }
 
 .back-button{

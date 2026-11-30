@@ -1,7 +1,6 @@
 import { ElementRef, Injectable } from '@angular/core';
 import { fromEvent, Observable } from 'rxjs';
-import { debounceTime, map, throttleTime } from 'rxjs/operators';
-import { parseConfigFileTextToJson } from 'typescript';
+import { debounceTime, map } from 'rxjs/operators';
 
 export enum Anchor {
   TOP = 'top',
@@ -33,7 +32,7 @@ export class ScrollService {
   private elWithinScrollRange(
     elRect: any,
     offset: number,
-    around: boolean = false
+    around: boolean = false,
   ): boolean {
     const screenCenter = window.innerHeight / 2;
     const thresholdTop = screenCenter - offset;
@@ -54,11 +53,11 @@ export class ScrollService {
     pxThresholdAroundScreenCentre: number = 100,
     anchor: Anchor | string = 'top',
     pxOffsetBelowAnchor: number = 0,
-    detectAround: boolean = false
+    detectAround: boolean = false,
   ) {
     this.scroll$.pipe(debounceTime(100)).subscribe(() => {
-      if (this.snapTimeout) return
-      
+      if (this.snapTimeout) return;
+
       const elRect = el.nativeElement.getBoundingClientRect();
       let scrollPos = window.scrollY;
 
@@ -66,14 +65,17 @@ export class ScrollService {
       const elWithinProx = this.elWithinScrollRange(
         elRect,
         pxThresholdAroundScreenCentre,
-        detectAround
+        detectAround,
       );
 
       if (elWithinProx) {
         // Calculate distance to scroll
         const initialOffset =
-        window.scrollY - window.innerHeight + elRect.top - pxOffsetBelowAnchor;
-        
+          window.scrollY -
+          window.innerHeight +
+          elRect.top -
+          pxOffsetBelowAnchor;
+
         // Consider specified anchor in calc
         switch (anchor) {
           case Anchor.TOP:
@@ -87,21 +89,42 @@ export class ScrollService {
             break;
           default:
             throw new Error(
-              `Unknown anchor ${anchor}. Use 'Anchor' enum for predefined anchor literals`
+              `Unknown anchor ${anchor}. Use 'Anchor' enum for predefined anchor literals`,
             );
         }
         this.snapTimeout = true;
 
         // Finally, scroll
-        window.scrollTo({
-          top: scrollPos,
-          behavior: 'smooth',
-        });
+        this.scrollToY(scrollPos);
 
         setTimeout(() => {
           this.snapTimeout = false;
         }, 1000);
       }
+    });
+  }
+
+  private scrollToY(targetY: number) {
+    const stopScroll = () => {
+      window.scrollTo({
+        top: window.scrollY,
+        left: window.scrollX,
+        behavior: 'instant',
+      });
+
+      window.removeEventListener('wheel', stopScroll);
+    };
+
+    window.addEventListener('wheel', stopScroll, { passive: true });
+    window.addEventListener(
+      'scrollend',
+      () => window.removeEventListener('wheel', stopScroll),
+      { once: true },
+    );
+
+    window.scrollTo({
+      top: targetY,
+      behavior: 'smooth',
     });
   }
 }

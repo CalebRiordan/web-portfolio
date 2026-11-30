@@ -2,15 +2,13 @@
     width: 100%;
     position: relative;
     height: auto;
-    padding: 3rem 0 0 0;
-    background: radial-gradient(circle at 69% 25em, var(--about-me-gradient));
-
-    /* scroll-snap-align: top; */
+    padding: 5% 0 0 0;
+    background: radial-gradient(circle at 67% 25em, var(--about-me-gradient));
 }
 
 .recipe-image-grid {
     display: grid;
-    grid-template-columns: 38% 38%;
+    grid-template-columns: 34% 34%;
     justify-content: center;
 }
 
@@ -26,18 +24,12 @@
 }
 
 .cauldron-image img {
-    width: 450px;
+    width: 400px;
 }
 
 .recipe-title {
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 500;
-}
-
-.text-delicious {
-    font-family: 'Dancing Script', 'Brush Script MT', 'Comic Sans MS', cursive;
-    font-size: 2.5rem;
-    font-weight: 150;
 }
 
 .scroll-offset {
@@ -45,10 +37,16 @@
 }
 
 .ingredient {
-    font-size: 1.6rem;
-    font-weight: bold;
+    font-family: 'Candara';
+    font-size: 1.2rem;
+    font-weight: 400;
     padding: 0.4rem 0;
     margin-left: 1.2rem;
+}
+
+.ingredient::before {
+    content: "\2022    ";
+    font-size: 1.2rem;
 }
 
 .highlight {
@@ -71,15 +69,16 @@
 }
 
 .github-repo-btn {
-    font-size: 1.5em;
+    font-size: 1.2rem;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 0.7rem;
     border-radius: 0.5rem;
-    margin: 1.2rem 0 0 1.2rem;
+    margin: 1.6rem 0 0 1.2rem;
     width: fit-content;
     padding: 0.5rem 1rem;
+    line-height: 1.6rem;
     cursor: pointer;
     user-select: none;
     text-decoration: none;
@@ -97,12 +96,10 @@
 }
 
 .introduction {
-    padding: 16.5em 0;
+    padding: 14em 0;
     display: grid;
     grid-template-columns: 18% 30px 64% 30px;
     justify-items: left;
-
-    /* scroll-snap-align: center; */
 }
 
 .introduction .content {
@@ -125,15 +122,15 @@
 .introduction h1 {
     margin: 0 0 2rem 0;
     color: rgb(var(--text-colour));
-    font-size: 3.5rem;
-    font-weight: 700;
+    font-size: 2.6rem;
+    font-weight: 600;
 }
 
 .introduction p {
     margin: 0;
     color: rgb(var(--text-colour));
-    font-size: 1.8rem;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 500;
 }
 
 .frame-corner-left {

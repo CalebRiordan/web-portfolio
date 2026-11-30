@@ -14,7 +14,7 @@
 
 .heading.contact-me-heading {
     font-size: 3rem;
-    padding: 0.4rem 0 0.8rem 0;
+    padding: 0.8rem 0
 }
 
 .contact-me-card {
@@ -32,7 +32,7 @@
 
 .inner-card {
     border: 5px solid rgb(var(--text-colour));
-    margin: 5% 7%;
+    margin: 1rem 7% 2rem 7%;
     border-radius: 2.25rem;
 }
 
@@ -50,7 +50,7 @@
     width: 90%;
     padding-top: 1rem;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: 1fr auto;
     column-gap: 2rem;
     row-gap: 1.8rem;
     color: rgb(var(--text-colour));
@@ -84,6 +84,7 @@
     text-align: left;
     font-size: 1.4rem;
     font-weight: 600;
+    margin-bottom: 1rem;
 }
 
 .contact-details div:nth-child(1) {
@@ -147,7 +148,7 @@
 .button {
     position: relative;
     width: 86%;
-    margin: 1rem 7%;
+    margin: 1rem 5% 1.5rem 5%;
 }
 
 .mat-mdc-snack-bar-container {
@@ -162,11 +163,6 @@
 /* MEDIA QUERIES */
 
 @media only screen and (max-width: 1600px){
-
-    .contact-me-card{
-        height: 650px;
-    }
-
     .heading{
         padding: 8px 0 16px 0;
     }
@@ -209,7 +205,7 @@
 
     .inner-card {
         border-width: 3px;
-        margin: 5% 3%;
+        margin: 0.6rem 3%;
         overflow: hidden;
     }
 

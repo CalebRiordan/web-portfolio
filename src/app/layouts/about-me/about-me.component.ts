@@ -67,7 +67,7 @@ export class AboutMeComponent implements OnInit, AfterViewInit {
 
     this.scrollService.setScrollSnap(
       this.content,
-      60,
+      90,
       ScrollService.Anchor.CENTRE,
       contentScollOffset
     );

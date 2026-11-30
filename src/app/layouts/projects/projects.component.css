@@ -8,7 +8,7 @@
 
 .heading {
     background-color: rgb(var(--secondary-colour));
-    padding-bottom: 60px;
+    padding-bottom: 6rem;
 }
 
 .projects-container{
@@ -42,6 +42,8 @@
     width: 100%;
     display: grid;
     grid-template-columns: 50% 50%;
+    margin-top: -1px;
+    margin-bottom: -1px;
 }
 
 .line-panels div {

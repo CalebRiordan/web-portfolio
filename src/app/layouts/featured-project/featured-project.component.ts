@@ -76,8 +76,6 @@ export class FeaturedProjectComponent
     this.scrollService.scroll$.subscribe(() => {
       const rect = this.thumbnail.nativeElement.getBoundingClientRect();
       const threshold = this.isMobileScreen ? rect.bottom : rect.top;
-        // ? this.thumbnail.nativeElement.getBoundingClientRect().bottom
-        // : this.content.nativeElement.getBoundingClientRect().top;
       setTimeout(() => {
         this.inView = threshold < window.innerHeight;
       }, 300);
@@ -86,7 +84,7 @@ export class FeaturedProjectComponent
     // Set scroll snapping on each project
     this.scrollService.setScrollSnap(
       this.content,
-      120,
+      150,
       ScrollService.Anchor.CENTRE,
       -this.content.nativeElement.offsetHeight / 2,
       true
