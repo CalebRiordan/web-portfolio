@@ -37,12 +37,14 @@ export class ThemeService {
       this.cssVar('--secondary-colour', '5, 16, 27');
       this.cssVar('--highlight-colour', '255, 102, 0');
       this.cssVar('--text-colour', '255, 255, 255');
+      this.cssVar('--highlight-variant-colour', '250, 200, 152');
     } else {
       localStorage.setItem('theme', 'light');
       //Light mode colours:
       this.cssVar('--primary-colour', '255, 255, 255');
       this.cssVar('--secondary-colour', '215, 225, 225');
       this.cssVar('--highlight-colour', '0, 200, 140');
+      this.cssVar('--highlight-variant-colour', '127, 176, 178');
       this.cssVar('--text-colour', '10, 10, 30');
     }
   }

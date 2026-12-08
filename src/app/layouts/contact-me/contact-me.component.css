@@ -160,27 +160,58 @@
     color: grey;
 }
 
+.loading-dots {
+    display: inline-flex;
+    align-items: center
+}
+
+.loading-dots span {
+    display: inline-block;
+    animation: loading-dot-pulse 0.9s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes loading-dot-pulse {
+
+    0%,
+    60%,
+    100% {
+        transform: scale(0.7);
+    }
+
+    30% {
+        transform: scale(1.4);
+    }
+}
+
 /* MEDIA QUERIES */
 
-@media only screen and (max-width: 1600px){
-    .heading{
+@media only screen and (max-width: 1600px) {
+    .heading {
         padding: 8px 0 16px 0;
     }
 
-    .field-tag{
+    .field-tag {
         font-size: 32px;
     }
 
-    .field{
+    .field {
         height: 36px;
         font-size: 18px;
     }
 
-    .my-details{
+    .my-details {
         font-size: 30px;
     }
 
-    .inner-card .flex-col{
+    .inner-card .flex-col {
         font-size: 22px;
     }
 

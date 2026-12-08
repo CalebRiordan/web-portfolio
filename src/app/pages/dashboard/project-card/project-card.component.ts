@@ -6,7 +6,7 @@ import {
   OnInit,
   Renderer2,
   ViewChild,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
 } from '@angular/core';
 
 import { Router } from '@angular/router';
@@ -43,13 +43,13 @@ export class ProjectCardComponent implements OnInit, AfterViewInit {
     private router: Router,
     private dataService: DataService,
     private dialog: MatDialog,
-    private sbService: SnackbarService
+    private sbService: SnackbarService,
   ) {}
 
   ngOnInit(): void {
     this.thumbnailUrl = this.project.thumbnailUrl;
+    this.desc = this.project.description;
     this.completionDate = this.formatDate(this.project.dateCompleted);
-    this.desc = this.truncateDescription(this.project.description);
   }
 
   ngAfterViewInit(): void {
@@ -57,7 +57,7 @@ export class ProjectCardComponent implements OnInit, AfterViewInit {
       this.renderer.setStyle(
         this.thumbnail.nativeElement,
         'background-image',
-        `url(${this.thumbnailUrl})`
+        `url(${this.thumbnailUrl})`,
       );
     }
   }
@@ -116,11 +116,11 @@ export class ProjectCardComponent implements OnInit, AfterViewInit {
     return formattedDate;
   }
 
-  truncateDescription(desc: string) {
-    if (desc.length > 120) {
-      desc = desc.substring(0, 120) + '...';
-      return desc;
-    }
-    return desc;
-  }
+  // truncateDescription(desc: string) {
+  //   if (desc.length > 200) {
+  //     desc = desc.substring(0, 120) + '...';
+  //     return desc;
+  //   }
+  //   return desc;
+  // }
 }

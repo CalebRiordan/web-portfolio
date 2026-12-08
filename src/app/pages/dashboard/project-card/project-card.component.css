@@ -1,24 +1,34 @@
-.card{
-    width: 400px;
-    height: 600px;
-    background-color: rgb(var(--primary-colour));
-    border: solid 3px #2D363F;
-    border-radius: 25px;
-    padding: 20px;
-    box-sizing: border-box;
-
-    position: relative;
+:host {
+    display: block;
+    width: 100%;
+    max-width: 25rem;
+    min-width: 20rem;
+    justify-self: center;
 }
 
-.flex-col{
+.card {
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: auto;
+    aspect-ratio: 2 / 3;
+    background-color: rgb(var(--primary-colour));
+    border: solid 3px #2D363F;
+    border-radius: 25px;
+    padding: clamp(1rem, 3vw, 1.25rem);
+    box-sizing: border-box;
+    position: relative;
+    container-type: inline-size;
 }
 
-.flex-col.centre{
-    height: 100%;
+.flex-col {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.flex-col.centre {
     justify-content: center;
     align-items: center;
 }
@@ -28,7 +38,7 @@
     aspect-ratio: 9 / 5;
     color: #0B0D0F;
     font-weight: 700;
-    font-size: 50px;
+    font-size: 3rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -49,74 +59,84 @@
 }
 
 .p-name {
-    font-size: 36px;
-    font-weight: 500;
+    font-size: 2rem;
+    font-weight: 600;
     padding-top: 20px;
     color: rgb(var(--text-colour));
 }
 
-.p-description{
-    font-size: 24px;
-    padding-top: 10px;
+.p-description {
+    font-size: 1.1rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    flex: 1;
+    margin: 0;
+    margin-top: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: rgb(var(--text-colour));
-    margin-bottom: 0;
 }
 
-.date{
-    font-size: 20px;
-    padding-top: 10px;
-    color: rgb(var(--text-colour))  ;
+.date {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 1rem 0;
+    padding-top: 0.5rem;
+    color: rgb(var(--text-colour));
 }
 
-.button-container{
-    position: absolute;
-    bottom: 0;
+.button-container {
     display: flex;
-    width: calc(100% - 40px);
-    height: auto;
-    margin-bottom: 20px;
+    width: 100%;
     justify-content: center;
-    gap: 10%;
+    gap: 1.2rem;
+    padding-top: 1rem;
+    box-sizing: border-box;
 }
 
-.button{
-    font-size: 28px;
-    padding: 3px;
+.button {
+    width: 40%;
+    max-width: 7rem;
+    min-width: 0;
+    font-size: 1.4rem;
+    padding: 0.6rem clamp(0.35rem, 2cqi, 0.6rem);
 }
 
-.btn-edit{
+.btn-edit {
     border-color: darkcyan;
 }
 
-.btn-delete{
-    border-color:firebrick;
+.btn-delete {
+    border-color: firebrick;
 }
 
-.btn-edit:hover{
+.btn-edit:hover {
     background-color: darkcyan;
 }
 
-.btn-delete:hover{
-    background-color:firebrick;
+.btn-delete:hover {
+    background-color: firebrick;
 }
 
-.add-project-card{
+.add-project-card {
     cursor: pointer;
     transition: box-shadow 0.1s ease;
 }
 
-.add-project-card:hover{
+.add-project-card:hover {
     box-shadow: 4px 4px 8px rgba(var(--highlight-colour), 0.5);
 }
 
-.centre-circle{
+.centre-circle {
     width: 48%;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     border: 6px solid grey;
 }
 
-.plus-symbol{
+.plus-symbol {
     position: relative;
     width: 100%;
     height: 100%;
@@ -125,7 +145,7 @@
     align-items: center;
 }
 
-.plus-symbol::before{
+.plus-symbol::before {
     content: "";
     width: 50%;
     height: 6px;
@@ -135,7 +155,7 @@
     position: absolute;
 }
 
-.plus-symbol::after{
+.plus-symbol::after {
     content: "";
     height: 50%;
     width: 6px;
@@ -143,4 +163,17 @@
     display: block;
     border-radius: 4px;
     position: absolute;
+}
+
+@media only screen and (max-width: 720px) {
+    :host {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .p-description {
+        font-size: 1.4rem;    
+    }
 }

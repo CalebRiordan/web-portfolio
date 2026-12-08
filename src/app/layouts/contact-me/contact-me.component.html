@@ -1,29 +1,18 @@
 <div class="contact-me-section scroll-offset">
   <div #contactMeCard class="contact-me-card" id="contact-me">
     <div class="heading contact-me-heading">Contact Me</div>
-    <div class="inner-card" [ngClass]="{ 'form-processing': formProcessing }">
+    <div class="inner-card" [class.form-processing]="formProcessing()">
       <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
         <div class="grid-layout">
           <!-- Left side -->
-          <div
-            class="grid-item grid-item-1"
-            [ngClass]="{ 'form-processing': formProcessing }"
-          >
+          <div class="grid-item grid-item-1" [class.form-processing]="formProcessing()">
             <!-- Name Input -->
             <div class="input-group">
               <div class="field-tag">Name</div>
-              <input
-                type="text"
-                class="field"
-                formControlName="name"
-                [ngClass]="{
+              <input type="text" class="field" formControlName="name" [ngClass]="{
                   'is-invalid': fc['name'].touched && fc['name'].invalid
-                }"
-              />
-              <div
-                class="input-invalid"
-                [hidden]="!(fc['name'].errors?.['required'] && fc['name'].touched)"
-              >
+                }" />
+              <div class="input-invalid" [hidden]="!(fc['name'].errors?.['required'] && fc['name'].touched)">
                 Your name is required
               </div>
             </div>
@@ -31,18 +20,11 @@
             <!-- Email Input -->
             <div class="input-group">
               <div class="field-tag email-field">Email</div>
-              <input
-                type="email"
-                class="field"
-                formControlName="email"
-                [ngClass]="{
+              <input type="email" class="field" formControlName="email" [ngClass]="{
                   'is-invalid': fc['email'].touched && fc['email'].invalid
-                }"
-              />
-              <div
-                class="input-invalid"
-                [hidden]="!((fc['email'].errors?.['required'] || fc['email'].errors?.['email']) && fc['email'].touched)"
-              >
+                }" />
+              <div class="input-invalid"
+                [hidden]="!((fc['email'].errors?.['required'] || fc['email'].errors?.['email']) && fc['email'].touched)">
                 {{ fc['email'].errors?.['required'] ? "Your email is required" : "Invalid email format" }}
               </div>
             </div>
@@ -56,35 +38,29 @@
           </div>
 
           <!-- Bottom -->
-          <div
-            class="grid-item grid-item-3"
-            [ngClass]="{ 'form-processing': formProcessing }"
-          >
+          <div class="grid-item grid-item-3" [class.form-processing]="formProcessing()">
             <div class="input-group">
               <div class="field-tag message-field">Message</div>
-              <textarea
-                class="field"
-                formControlName="message"
-                [ngClass]="{
+              <textarea class="field" formControlName="message" [ngClass]="{
                   'is-invalid': fc['message'].touched && fc['message'].invalid
-                }"
-              ></textarea>
-              <div
-                class="input-invalid"
-                [hidden]="!(fc['message'].errors?.['required'] && fc['message'].touched)"
-              >
+                }"></textarea>
+              <div class="input-invalid" [hidden]="!(fc['message'].errors?.['required'] && fc['message'].touched)">
                 A message is required
               </div>
             </div>
           </div>
         </div>
 
-        <button
-          class="button"
-          [disabled]="contactForm.invalid || formProcessing || onCooldown"
-          appRippleEffect
-        >
-          Submit
+        <button class="button" [disabled]="contactForm.invalid || formProcessing() || onCooldown" appRippleEffect>
+          @if (!formProcessing()){
+          <span>Submit</span>
+          } @else {
+          <span class="loading-dots" role="status" aria-label="Sending message">
+            <span aria-hidden="true">.</span>
+            <span aria-hidden="true">.</span>
+            <span aria-hidden="true">.</span>
+          </span>
+          }
         </button>
       </form>
     </div>

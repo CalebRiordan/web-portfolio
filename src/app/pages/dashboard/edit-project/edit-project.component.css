@@ -1,14 +1,14 @@
-.background-panel{
+.background-panel {
     width: 100vw;
     height: 100vh;
     background-color: rgb(var(--secondary-colour));
 }
 
-.LS-font{
+.LS-font {
     font-family: var(--default-font);
 }
 
-.back-button{
+.back-button {
     position: absolute;
     font-size: 28px;
     font-weight: 700;
@@ -16,7 +16,7 @@
     left: 20px;
     width: 130px;
     height: 55px;
-    color: rgb(var(--text-colour)); 
+    color: rgb(var(--text-colour));
     background-color: rgb(var(--primary-colour));
     text-align: center;
     padding: 6px 10px;
@@ -26,41 +26,41 @@
     border: 1px solid white
 }
 
-.editor-panel{
-    width: 80%;
+.editor-panel {
+    width: 90%;
     height: 100%;
     margin: 0 auto;
     background-color: rgb(var(--primary-colour));
-    padding: 0px 60px 60px 60px;
+    padding: 3rem;
+    padding-top: 0.2rem;
     box-sizing: border-box;
     text-align: center;
 }
 
-form{
+form {
     height: 85%;
 }
 
-.grid-layout{
+.grid-layout {
     text-align: left;
     display: grid;
-    grid-template-columns: 50% 50%;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
     height: 90%;
     margin-top: 10px;
 }
 
-.flex{
-    width: 92%;
+.flex {
     margin-bottom: 20px;
     position: relative;
     cursor: pointer;
 }
 
-.thumbnail{
-    width: 95%;
+.thumbnail {
+    width: 100%;
     aspect-ratio: 9 / 5;
     color: #0B0D0F;
     font-weight: 700;
-    font-size: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -75,74 +75,60 @@ form{
     cursor: pointer;
 }
 
-.add-thumbnail{
+.add-thumbnail {
     position: absolute;
-    width: 400px;
+    width: auto;
+    white-space: nowrap;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1;
     color: black;
-    font-size: 34px;
+    font-size: 1.5rem;
     font-weight: 600;
     text-decoration: underline;
     cursor: pointer;
 }
 
-.image-selector{
+.image-selector {
     display: none;
 }
 
-.control-group{
-    margin-bottom: 20px;
+.control-group {
+    margin-bottom: 1.1rem;
     display: flex;
     flex-direction: column;
-    height: 17%;
-    justify-content: space-between;
+    justify-content: start;
+    gap: 0.7rem;
 }
 
-label{
-    font-size: 36px;
+label {
+    font-size: 1.4rem;
     color: rgb(var(--text-colour));
-    font-weight: 700;
+    font-weight: 600;
 }
 
-.field{
+.field {
     background-color: transparent;
     border: 2px solid rgb(var(--highlight-colour));
     border-radius: 20px;
-    width: 85%;
-    height: 54px;
+    width: 100%;
     box-sizing: border-box;
-    font-size: 24px;
+    font-size: 1rem;
     color: rgb(var(--text-colour));
-    padding: 5px 10px
+    padding: 0.6rem 0.8rem
 }
 
-.name-group{
-    height: 20%;
-}
-
-.name-field{
-    font-size: 36px;
-    height: 74px;
-    font-weight: 700;
-}
-
-.description-group{
-    height: 69%;
-}
-
-.desc-field{
-    height: 86%;
-    padding: 20px 15px;
-    font-size: 28px;
+.desc-field {
+    height: 10rem;
+    padding: 0.8rem;
+    font-size: 1rem
 }
 
 .button {
     position: relative;
-    height: 80px;
-    font-size: 40px;
+    font-size: 1.6rem;
+    padding: 1rem;
     width: 80%;
     margin: 10px 10% 20px 10%;
     box-sizing: border-box;
@@ -155,11 +141,12 @@ label{
     margin-top: 10px;
 }
 
-.is-invalid{
+.is-invalid {
     border: 2px solid rgb(220, 53, 69);
 }
 
-.form-processing .field, .form-processing .thumbnail {
+.form-processing .field,
+.form-processing .thumbnail {
     border-color: grey;
 }
 

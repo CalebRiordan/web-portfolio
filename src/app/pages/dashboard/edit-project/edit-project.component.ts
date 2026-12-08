@@ -1,8 +1,19 @@
-import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { CreateProjectModel, Project, emptyProject } from '@app/models/project';
+import { Project, emptyProject } from '@app/models/project';
 import { DataService } from '@app/services/data.service';
 import { ProjectsService } from '@app/services/projects.service';
 import { SnackbarService } from '@app/services/snackbar.service';
@@ -11,19 +22,23 @@ import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
 @Component({
   selector: 'app-edit-project',
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule, RippleEffectDirective],
+  imports: [
+    CommonModule,
+    RouterLink,
+    ReactiveFormsModule,
+    RippleEffectDirective,
+  ],
   templateUrl: './edit-project.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./edit-project.component.css'],
 })
 export class EditProjectComponent implements OnInit {
-  project: Project = emptyProject;
+  project!: Project;
   projNum!: number;
-  editProjectForm!: FormGroup;
-  pagePurpose!: string;
+  form!: FormGroup;
+  mode!: string;
   imgSrc: string = '';
   selectedImg: any;
-  alreadyCompleted: boolean = false;
 
   formProcessing: boolean = false;
 
@@ -35,7 +50,7 @@ export class EditProjectComponent implements OnInit {
     private fb: FormBuilder,
     private dataService: DataService,
     private projectService: ProjectsService,
-    private sbService: SnackbarService
+    private sbService: SnackbarService,
   ) {
     this.setupForm();
   }
@@ -45,19 +60,13 @@ export class EditProjectComponent implements OnInit {
     //Fetch the Project object from the dataService
     this.route.queryParams
       .subscribe((params) => {
-        this.pagePurpose = params['purpose'];
+        this.mode = params['purpose'];
         this.projNum = params['projNum'];
-        if (this.dataService.projData) {
-          this.project = this.dataService.projData;
+        this.project = this.dataService.projData ?? emptyProject;
 
-          //if a thumbnail already exists, the project was completed already and there is no need to update the completion date
-          if (this.project.thumbnailUrl != '') {
-            this.alreadyCompleted = true;
-          }
-        }
-
-        this.editProjectForm.setValue({
+        this.form.setValue({
           name: this.project.name,
+          date: this.project.dateCompleted,
           description: this.project.description,
           thumbnail: this.project.thumbnailUrl,
           githubLink: this.project.githubLink,
@@ -69,9 +78,10 @@ export class EditProjectComponent implements OnInit {
   }
 
   setupForm() {
-    this.editProjectForm = this.fb.group({
+    this.form = this.fb.group({
       name: ['', [Validators.required, Validators.maxLength(25)]],
       description: ['', [Validators.required, Validators.maxLength(185)]],
+      date: ['', Validators.required],
       thumbnail: [''],
       githubLink: [''],
       demoLink: [''],
@@ -80,11 +90,12 @@ export class EditProjectComponent implements OnInit {
 
   //Method to fetch the value of the form control by form group name
   fcv(controlName: string): string {
-    return this.editProjectForm.controls[controlName].value;
+    // console.log(`${controlName}: ${this.form.controls[controlName].value}`);
+    return this.form.controls[controlName].value;
   }
 
   get fc() {
-    return this.editProjectForm.controls;
+    return this.form.controls;
   }
 
   onImageSelected(event: any) {
@@ -102,28 +113,18 @@ export class EditProjectComponent implements OnInit {
   onSubmit() {
     this.formProcessing = true;
 
-    let newProjectModel = {} as CreateProjectModel;
-    let newThumbnail: File | undefined = undefined;
-    let dateCompleted: string = '';
-
-    if (this.selectedImg) {
-      newThumbnail = this.selectedImg;
-      //A thumbnail being added means the project has just been completed, and therefore the dateCompleted will be the current data unless it was already completed before
-    }
-    this.alreadyCompleted
-      ? (dateCompleted = this.project.dateCompleted)
-      : (dateCompleted = new Date().toISOString().slice(0, 10));
-
-    newProjectModel = {
+    // A thumbnail being added means the project has just been completed, and therefore
+    // the dateCompleted will be the current data unless it was already completed before
+    const newProjectModel = {
       name: this.fcv('name'),
       description: this.fcv('description'),
-      thumbnail: newThumbnail,
-      dateCompleted: dateCompleted,
+      thumbnail: this.selectedImg,
+      dateCompleted: this.fcv('date'),
       githubLink: this.fcv('githubLink'),
       demoLink: this.fcv('demoLink'),
     };
 
-    if (this.pagePurpose == 'edit') {
+    if (this.mode == 'edit') {
       this.projectService
         .updateProject(newProjectModel, this.projNum)
         .subscribe((res) => {
@@ -131,7 +132,7 @@ export class EditProjectComponent implements OnInit {
           this.router.navigate(['admin/dashboard']);
           this.sbService.snackbar('Project udpated!');
         });
-    } else if (this.pagePurpose == 'add') {
+    } else if (this.mode == 'add') {
       //Add new project to database using projService
       this.projectService
         .addProject(newProjectModel, this.projNum)

@@ -3,7 +3,7 @@
   <div class="project-item-container">
     <div class="thumbnail">
       @if (thumbnailUrl == '') {
-      <div class="coming-soon">Coming Soon</div>
+      <div class="coming-soon">Cooking...</div>
       }
       <div class="before-1" [class.in-view]="inView"></div>
       <div class="before-2" [class.in-view]="inView"></div>
@@ -25,7 +25,7 @@
       </div>
       @if (projectData.dateCompleted != '') {
       <p>
-        Completed - {{completionDate}}
+        Completed {{completionDate}}
       </p>
       }
       <div class="button-container">

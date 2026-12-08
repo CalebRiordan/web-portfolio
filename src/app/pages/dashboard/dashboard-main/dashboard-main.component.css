@@ -24,7 +24,7 @@ body {
     position: relative;
     background-color: red;
     width: 100%;
-    height: 680px;
+    height: auto;
     background-color: rgb(var(--secondary-colour));
     padding: 40px 60px;
     box-sizing: border-box;
@@ -34,8 +34,9 @@ body {
     width: 100%;
     display: flex;
     justify-content: left;
-    height: auto;
-    gap: calc((100% - 4*(400px)) / 4);
+    box-sizing: border-box;
+    height: 100%;
+    gap: 4rem;
 }
 
 .align-center{
@@ -58,8 +59,8 @@ body {
     flex-direction: column;
     margin: 0;
     padding: 0;
-    height: auto;
-    min-height: calc(100vh - var(--navbar-height) - 680px);
+    height: 100rem;
+    min-height: 40%;
     align-items: center;
     box-sizing: border-box;
     overflow: hidden;
@@ -83,7 +84,7 @@ body {
 }
 
 .messages-table thead {
-    font-size: 28px;
+    font-size: 1.2rem;
     font-weight: 600;
     text-align: left;
 }
@@ -93,7 +94,7 @@ body {
 }
 
 tbody td{
-    font-size: 20px;
+    font-size: 1rem;
 }
 
 .td-name {
@@ -108,12 +109,21 @@ tbody td{
     width: 60%;
 }
 
-.td-delete{
+.messages-table .td-delete{
     width: 7%;
+    padding: 0.2rem;
 }
 
+.td-delete svg{
+    fill: rgb(var(--text-colour));
+    width: 100%;
+    max-width: 2.4rem;
+}
+
+.td-delete svg:hover{ fill: firebrick; }
+
 .delete-button{
-    font-size: 20px;
+    font-size: 1.8rem;
     border-color: firebrick;
 }
 
@@ -131,4 +141,17 @@ tbody td{
     font-size: 40px;
     color: rgb(var(--text-colour));
     margin-bottom: 40px;
+}
+
+@media only screen and (max-width: 720px) {
+    .flex-row {
+        flex-direction: column;
+        padding: 2rem 8vw;
+    }    
+}
+
+@media only screen and (max-width: 480px) {
+    .flex-row {
+        padding: 1.5rem 0;
+    }    
 }

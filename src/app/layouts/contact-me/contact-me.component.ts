@@ -1,10 +1,10 @@
 import {
-  ChangeDetectorRef,
   Component,
   ElementRef,
   HostListener,
   OnInit,
   ViewChild,
+  signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -26,7 +26,7 @@ import { RippleEffectDirective } from '@app/directives/ripple-effect.directive';
   styleUrls: ['./contact-me.component.css'],
 })
 export class ContactMeComponent implements OnInit {
-  formProcessing: boolean = false;
+  formProcessing = signal(false);
   contactForm!: FormGroup;
   onCooldown = false;
 
@@ -39,7 +39,8 @@ export class ContactMeComponent implements OnInit {
   @ViewChild('contactMeCard') contactMeCard!: ElementRef;
 
   @HostListener('document:click', ['$event']) onClickOutsideForm(event: Event) {
-    if (!this.contactMeCard.nativeElement.contains(event.target)) this.resetFocus();
+    if (!this.contactMeCard.nativeElement.contains(event.target))
+      this.resetFocus();
   }
 
   ngOnInit(): void {
@@ -52,15 +53,15 @@ export class ContactMeComponent implements OnInit {
   }
 
   private resetFocus() {
-    const originalValues = this.contactForm.value
+    const originalValues = this.contactForm.value;
     this.contactForm.reset();
     this.contactForm.patchValue(originalValues);
   }
 
   onSubmit() {
-    if (this.onCooldown || this.formProcessing) return;
+    if (this.onCooldown || this.formProcessing()) return;
 
-    this.formProcessing = true;
+    this.formProcessing.set(true);
 
     const contactData: CreateMessageModel = {
       name: this.contactForm.controls['name'].value,
@@ -79,7 +80,7 @@ export class ContactMeComponent implements OnInit {
       error: () => {
         this.updateFormState();
         this.sbService.snackbar(
-          'An error occurred while trying to send the message. Sorry for the inconvenience. Hopefully solved in the next commit!',
+          'An error occurred while trying to send the message. Sorry for the inconvenience. Learning, adapting, and overcoming in progress...',
           3500,
           SnackbarService.SnackbarType.ERROR,
         );
@@ -88,7 +89,7 @@ export class ContactMeComponent implements OnInit {
   }
 
   private updateFormState() {
-    this.formProcessing = false;
+    this.formProcessing.set(false);
     this.onCooldown = true;
 
     // 7 second cooldown on sending messages

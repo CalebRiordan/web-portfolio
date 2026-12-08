@@ -64,6 +64,8 @@ export class ProjectsService {
     formData.append('GithubUrl', project.githubLink);
     formData.append('DemoUrl', project.demoLink);   
 
+    console.log(formData);
+
     let response = this.http.put<Project>(
       `${this.baseApiUrl}/api/Projects/${projNum}`,
       formData,
