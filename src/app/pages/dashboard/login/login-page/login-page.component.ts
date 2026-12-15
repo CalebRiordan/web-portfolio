@@ -87,11 +87,13 @@ export class LoginPageComponent implements OnInit {
       })
       .subscribe({
         next: () => {
+          console.log("NEXT");
           this.formProcessing = false;
           this.sbService.snackbar('Login successful');
           void this.router.navigate(['/admin/dashboard']);
         },
         error: (error: HttpErrorResponse) => {
+          console.log("ERROR");
           this.formProcessing = false;
           if (error.status === 401) {
             this.loginFailed = true;

@@ -1,4 +1,9 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/services/auth.service';
@@ -26,7 +31,7 @@ export class NavbarComponent implements OnInit {
     private auth: AuthService,
     private themeService: ThemeService,
     private router: Router,
-    private snackbar: SnackbarService
+    private snackbar: SnackbarService,
   ) {}
 
   ngOnInit(): void {
@@ -52,28 +57,13 @@ export class NavbarComponent implements OnInit {
   }
 
   onSignoutClick() {
-    if (!this.auth.isLoggedIn) {
-      return;
-    }
-
-    this.auth.logout().subscribe({
-      next: () => {
-        void this.router.navigate(['/admin/login']);
-      },
-      error: () => {
-        this.snackbar.snackbar(
-          'Unable to sign out. Please try again.',
-          3000,
-          SnackbarType.ERROR
-        );
-      },
-    });
+    this.auth.logout();
   }
 
   onToggleLightMode() {
     this.themeService.toggleTheme();
   }
-  
+
   preloadImages() {
     this.sigImg.src = '../../../assets/images/cauldron_light_mode.png';
     this.sigImg.src = '../../../assets/images/cauldron.png';

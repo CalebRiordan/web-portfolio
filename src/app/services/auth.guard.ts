@@ -11,9 +11,7 @@ export const authGuard: CanActivateFn = () => {
 
   return authService.checkAuthStatus().pipe(
     map((isLoggedIn) => {
-      if (isLoggedIn) {
-        return true;
-      }
+      if (isLoggedIn) return true;
 
       sbService.snackbar('Please log in before accessing the dashboard');
       return router.createUrlTree(['/admin/login']);
@@ -22,9 +20,9 @@ export const authGuard: CanActivateFn = () => {
       sbService.snackbar(
         'Unable to verify your session. Please try again.',
         3000,
-        SnackbarType.ERROR
+        SnackbarType.ERROR,
       );
       return of(router.createUrlTree(['/admin/login']));
-    })
+    }),
   );
 };

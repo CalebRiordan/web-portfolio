@@ -2,10 +2,14 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, catchError, map, of, tap, throwError } from 'rxjs';
 import { env } from '../../environment';
+import { Router } from '@angular/router';
 
 export interface LoginCredentials {
   username: string;
   password: string;
+}
+interface AuthResponse {
+  token: string;
 }
 
 @Injectable({
@@ -13,48 +17,41 @@ export interface LoginCredentials {
 })
 export class AuthService {
   private readonly authApiUrl = `${env.baseApiUrl.replace(/\/+$/, '')}/api/Auth`;
-  private loggedIn = false;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
   get isLoggedIn(): boolean {
-    return this.loggedIn;
+    return Boolean(localStorage.getItem('jwt'));
   }
 
-  login(credentials: LoginCredentials): Observable<void> {
+  login(credentials: LoginCredentials): Observable<AuthResponse> {
     return this.http
-      .post<void>(
-        `${this.authApiUrl}/login`,
-        credentials,
-        { withCredentials: true }, // send cookie
-      )
-      .pipe(tap(() => (this.loggedIn = true)));
-  }
-
-  checkAuthStatus(): Observable<boolean> {
-    return this.http
-      .get<void>(`${this.authApiUrl}/me`, { withCredentials: true })
+      .post<AuthResponse>(`${this.authApiUrl}/login`, credentials)
       .pipe(
-        map(() => {
-          this.loggedIn = true;
-          return true;
-        }),
-        catchError((error: HttpErrorResponse) => {
-          if (error.status === 401) {
-            this.loggedIn = false;
-            return of(false);
-          }
-
-          return throwError(() => error);
+        tap((res) => {
+          if (!res || !res.token)
+            console.error('Unexpected response object format: ', res);
+          localStorage.setItem('jwt', res.token);
         }),
       );
   }
 
-  logout(): Observable<void> {
-    return this.http
-      .post<void>(`${this.authApiUrl}/logout`, null, {
-        withCredentials: true,
-      })
-      .pipe(tap(() => (this.loggedIn = false)));
+  checkAuthStatus(): Observable<boolean> {
+    console.trace();
+    return this.http.get<void>(`${this.authApiUrl}/me`).pipe(
+      map(() => true),
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 401) return of(false);
+        return throwError(() => error);
+      }),
+    );
+  }
+
+  logout() {
+    localStorage.removeItem('jwt');
+    this.router.navigate(['/admin/login']);
   }
 }
