@@ -23,6 +23,7 @@ import { FeaturedProjectComponent } from '@app/layouts/featured-project/featured
 export class DashboardMainComponent implements OnInit {
   projects: Project[] = [];
   messages: Message[] = [];
+  loadingProjects: boolean = true;
   fetchProjectsApiFailed: boolean = false;
   fetchMessagesApiFailed: boolean = false;
   noMessages: boolean = false;
@@ -47,12 +48,14 @@ export class DashboardMainComponent implements OnInit {
         this.projects = res.map((apiProject) =>
           this.projService.convertApiToLocalProject(apiProject)
         );
+        this.loadingProjects = false;
 
         if (this.projects.length < 4) {
           this.projects = [...this.projects, emptyProject];
         }
       },
       error: (e) => {
+        this.loadingProjects = false;
         this.fetchProjectsApiFailed = true;
       },
     });

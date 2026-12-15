@@ -90,7 +90,6 @@ export class EditProjectComponent implements OnInit {
 
   //Method to fetch the value of the form control by form group name
   fcv(controlName: string): string {
-    // console.log(`${controlName}: ${this.form.controls[controlName].value}`);
     return this.form.controls[controlName].value;
   }
 

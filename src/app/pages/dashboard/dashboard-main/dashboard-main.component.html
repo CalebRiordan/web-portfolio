@@ -7,6 +7,15 @@
         @if (fetchProjectsApiFailed) {
         <div class="api-failed">Failed to get projects from API :/</div>
         }
+        @if (loadingProjects) {
+        <div class="project-card-placeholder" role="status" aria-label="Loading projects">
+          <div class="placeholder-thumbnail shimmer"></div>
+          <div class="placeholder-line placeholder-title shimmer"></div>
+          <div class="placeholder-line shimmer"></div>
+          <div class="placeholder-line placeholder-line-short shimmer"></div>
+          <div class="placeholder-loading shimmer-text">Loading projects...</div>
+        </div>
+        }
         @for (project of projects; track project; let i = $index) {
         <app-project-card [project]="project" [projNum]="i + 1"></app-project-card>
         }

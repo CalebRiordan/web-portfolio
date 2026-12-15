@@ -40,7 +40,6 @@ export class AuthService {
   }
 
   checkAuthStatus(): Observable<boolean> {
-    console.trace();
     return this.http.get<void>(`${this.authApiUrl}/me`).pipe(
       map(() => true),
       catchError((error: HttpErrorResponse) => {

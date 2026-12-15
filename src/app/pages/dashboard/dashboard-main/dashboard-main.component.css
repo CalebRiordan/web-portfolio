@@ -43,6 +43,80 @@ body {
     justify-content: center;
 }
 
+.project-card-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 25rem;
+    min-width: 20rem;
+    aspect-ratio: 2 / 3;
+    padding: clamp(1rem, 3vw, 1.25rem);
+    box-sizing: border-box;
+    border: solid 3px #2D363F;
+    border-radius: 25px;
+    background-color: rgb(var(--primary-colour));
+}
+
+.placeholder-thumbnail {
+    width: 100%;
+    aspect-ratio: 9 / 5;
+    border: solid 3px rgb(var(--highlight-colour));
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.placeholder-line {
+    width: 100%;
+    height: 1rem;
+    border-radius: 0.5rem;
+}
+
+.placeholder-title {
+    width: 65%;
+    height: 2rem;
+    margin-top: 0.25rem;
+}
+
+.placeholder-line-short {
+    width: 75%;
+}
+
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(var(--text-colour), 0.08) 25%,
+        rgba(var(--text-colour), 0.2) 50%,
+        rgba(var(--text-colour), 0.08) 75%
+    );
+    background-size: 200% 100%;
+    animation: placeholder-shimmer 1.5s ease-in-out infinite;
+}
+
+.placeholder-loading {
+    margin-top: auto;
+    align-self: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.shimmer-text {
+    color: rgba(var(--text-colour), 0.45);
+    animation: loading-text-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes placeholder-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes loading-text-pulse {
+    50% {
+        opacity: 0.45;
+    }
+}
+
 .api-call-failed{
     width: 800px;
     text-align: center;
@@ -154,4 +228,11 @@ tbody td{
     .flex-row {
         padding: 1.5rem 0;
     }    
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shimmer,
+    .shimmer-text {
+        animation: none;
+    }
 }
